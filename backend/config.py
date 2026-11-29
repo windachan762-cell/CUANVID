@@ -51,6 +51,12 @@ PROVIDERS = {
         "models": ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"],
         "key_url": "https://console.anthropic.com/settings/keys",
     },
+    "muse": {
+        "label": "Muse AI (Meta)",
+        "base": "https://api.meta.ai/v1",
+        "models": ["muse-spark-1.3", "muse-wonder-1.0", "muse-spark-1.2"],
+        "key_url": "https://dev.meta.ai",
+    },
 }
 GROQ_STT_MODEL = "whisper-large-v3-turbo"
 GITHUB_REPO = "creative273/klipku"

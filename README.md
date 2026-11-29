@@ -94,7 +94,7 @@ Buka halaman **[Releases](https://github.com/creative273/klipku/releases/latest)
 ### 2. Pasang API Key Gratis (Cukup Sekali)
 Buka menu **Pengaturan** di dalam Klipku:
 - **Paling Praktis (Direkomendasikan):** Buat API key gratis di [Groq Console](https://console.groq.com/keys), tempel di kolom Groq, lalu klik **Simpan**. Satu key Groq sudah bisa dipakai untuk **Transkrip Online** sekaligus **AI Pemilih Momen**.
-- **Alternatif AI lain:** Bisa juga menggunakan **Gemini** ([Google AI Studio](https://aistudio.google.com/apikey)), **OpenRouter** ([openrouter.ai/keys](https://openrouter.ai/keys)), atau **Claude** ([Anthropic Console](https://console.anthropic.com/settings/keys) — berbayar, tanpa tier gratis; khusus AI pemilih momen, transkrip tetap Groq/offline).
+- **Alternatif AI lain:** Bisa juga menggunakan **Gemini** ([Google AI Studio](https://aistudio.google.com/apikey)), **OpenRouter** ([openrouter.ai/keys](https://openrouter.ai/keys)), **Claude** ([Anthropic Console](https://console.anthropic.com/settings/keys) — berbayar, tanpa tier gratis; khusus AI pemilih momen, transkrip tetap Groq/offline), atau **Muse AI / Meta Model API** ([dev.meta.ai](https://dev.meta.ai) — model Muse Spark, berbayar pay-as-you-go, perlu API key Model API dari dashboard Meta).
 - **Tanpa API Key untuk Transkrip:** Ubah mode transkrip ke **Offline** lalu unduh model `Small` (~480 MB) atau `Large v3 Turbo` (~1,6 GB) langsung dari Pengaturan.
 
 ### 3. Buat Klip Pertamamu
@@ -109,7 +109,7 @@ Buka menu **Pengaturan** di dalam Klipku:
 
 <details>
 <summary><b>Apakah Klipku benar-benar 100% gratis?</b></summary>
-<p>Ya! Klipku gratis dipakai tanpa batas jumlah klip dan tanpa watermark paksa. Kamu hanya memakai API key milikmu sendiri (Groq / Gemini / OpenRouter gratis, atau Claude berbayar), dan seluruh render video dilakukan lokal di komputermu.</p>
+<p>Ya! Klipku gratis dipakai tanpa batas jumlah klip dan tanpa watermark paksa. Kamu hanya memakai API key milikmu sendiri (Groq / Gemini / OpenRouter gratis, atau Claude / Muse AI berbayar), dan seluruh render video dilakukan lokal di komputermu.</p>
 </details>
 
 <details>
