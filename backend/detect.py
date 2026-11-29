@@ -120,8 +120,55 @@ def _err_message(r):
         return r.text[:200]
 
 
+def _chat_anthropic(p, model, key, system, user, job):
+    """Claude lewat Messages API asli Anthropic: header x-api-key +
+    anthropic-version, system prompt di field terpisah, max_tokens wajib,
+    jawaban datang sebagai blok konten (ambil blok teksnya saja)."""
+    body = {
+        "model": model,
+        "max_tokens": 4096,
+        "temperature": 0.4,
+        "system": system,
+        "messages": [{"role": "user", "content": user}],
+    }
+    headers = {
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+    }
+    empty_retry = True
+    for attempt in range(5):
+        job.check()
+        r = httpx.post(p["base"] + "/v1/messages", json=body, headers=headers,
+                       timeout=httpx.Timeout(180, connect=20))
+        if r.status_code == 429 and attempt < 4:
+            wait = float(r.headers.get("retry-after", "15") or 15)
+            time.sleep(min(max(wait, 2), 65))
+            continue
+        if r.status_code in (401, 403):
+            raise AuthError(f"API key {p['label']} ditolak. Cek di Pengaturan.")
+        if r.status_code >= 500 and attempt < 2:
+            time.sleep(3)
+            continue
+        if r.status_code >= 400:
+            raise RuntimeError(f"{p['label']} menolak permintaan (HTTP {r.status_code}): {_err_message(r)}")
+        content = "".join(
+            b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text"
+        ).strip()
+        if not content and empty_retry:
+            empty_retry = False
+            continue
+        return content
+    raise RuntimeError(f"{p['label']} kena limit terus (HTTP 429). Coba model lain atau tunggu sebentar.")
+
+
 def chat(provider, model, key, system, user, job, json_mode=True):
     p = PROVIDERS[provider]
+    if p.get("api") == "anthropic":
+        # Semua pemanggil chat() meminta JSON; prompt sistem memang sudah
+        # memerintahkan "Balas HANYA JSON" dan parse_json() membaca manual,
+        # jadi json_mode tidak butuh penanganan khusus di jalur Anthropic.
+        return _chat_anthropic(p, model, key, system, user, job)
     body = {
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],

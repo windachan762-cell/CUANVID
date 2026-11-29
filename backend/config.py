@@ -22,7 +22,9 @@ NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW
 # yt-dlp mencari deno & ffmpeg di PATH: taruh folder bin app paling depan.
 os.environ["PATH"] = str(BIN) + os.pathsep + os.environ.get("PATH", "")
 
-# Provider AI: semuanya punya endpoint kompatibel OpenAI (chat completions).
+# Provider AI: Groq/Gemini/OpenRouter punya endpoint kompatibel OpenAI
+# (chat completions). Claude memakai API asli Anthropic (Messages API),
+# ditandai "api": "anthropic" dan ditangani khusus di detect.py & server.py.
 PROVIDERS = {
     "groq": {
         "label": "Groq",
@@ -41,6 +43,13 @@ PROVIDERS = {
         "base": "https://openrouter.ai/api/v1",
         "models": ["openrouter/free"],
         "key_url": "https://openrouter.ai/keys",
+    },
+    "claude": {
+        "label": "Claude",
+        "api": "anthropic",
+        "base": "https://api.anthropic.com",
+        "models": ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"],
+        "key_url": "https://console.anthropic.com/settings/keys",
     },
 }
 GROQ_STT_MODEL = "whisper-large-v3-turbo"

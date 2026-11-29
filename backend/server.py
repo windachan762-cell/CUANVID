@@ -284,7 +284,11 @@ def test_key(provider: str):
     if not k:
         return {"ok": False, "message": "Key belum diisi"}
     try:
-        r = httpx.get(PROVIDERS[provider]["base"] + "/models", headers={"Authorization": f"Bearer {k}"}, timeout=20)
+        if PROVIDERS[provider].get("api") == "anthropic":
+            r = httpx.get(PROVIDERS[provider]["base"] + "/v1/models",
+                          headers={"x-api-key": k, "anthropic-version": "2023-06-01"}, timeout=20)
+        else:
+            r = httpx.get(PROVIDERS[provider]["base"] + "/models", headers={"Authorization": f"Bearer {k}"}, timeout=20)
     except httpx.HTTPError as e:
         return {"ok": False, "message": f"Tidak bisa terhubung: {e}"}
     if r.status_code == 200:

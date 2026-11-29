@@ -20,7 +20,7 @@ CREATE TABLE sessions (
   fps           REAL,
   audio_track   INTEGER NOT NULL DEFAULT 0,
   language      TEXT,                 -- 'id' | 'en' | 'mixed' | NULL (auto)
-  provider      TEXT NOT NULL,        -- 'groq' | 'gemini' | 'openrouter'
+  provider      TEXT NOT NULL,        -- 'groq' | 'gemini' | 'openrouter' | 'claude'
   model         TEXT NOT NULL,
   transcribe_mode TEXT NOT NULL CHECK (transcribe_mode IN ('offline','online')),
   clip_count    INTEGER NOT NULL DEFAULT 5 CHECK (clip_count BETWEEN 1 AND 10),
