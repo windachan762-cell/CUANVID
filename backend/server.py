@@ -111,6 +111,7 @@ class SettingsIn(BaseModel):
     caption_style_id: str | None = None
     provider: str | None = None
     model: str | None = None
+    router_base: str | None = None
     output_dir: str | None = None
     clip_count: int | None = None
     clip_duration: str | None = None
@@ -120,12 +121,35 @@ class SettingsIn(BaseModel):
 
 @app.get("/settings")
 def get_settings():
+    import copy
+
     import whisper_local
     st = db.get_settings()
     st["output_dir_effective"] = str(pipeline.output_root())
     st["watermark_image"] = pipeline.WATERMARK_IMG.exists()
     st["whisper"] = whisper_local.status()
-    return {"settings": st, "keys": keys.status(PROVIDERS), "providers": PROVIDERS}
+    providers = copy.deepcopy(PROVIDERS)
+    # 9Router: alamat efektif + daftar model hidup dari server lokalnya sendiri,
+    # supaya model yang tampil selalu yang benar-benar tersedia di PC pengguna.
+    if "9router" in providers:
+        import detect as _detect
+        base = _detect._base("9router")
+        providers["9router"]["base"] = base
+        try:
+            import httpx
+            headers = {}
+            k = keys.get("9router")
+            if k:
+                headers["Authorization"] = f"Bearer {k}"
+            with httpx.Client(trust_env=False, timeout=3) as c:
+                r = c.get(base + "/models", headers=headers)
+            if r.status_code == 200:
+                ids = [m.get("id") for m in r.json().get("data", []) if m.get("id")]
+                if ids:
+                    providers["9router"]["models"] = ids[:300]
+        except Exception:  # noqa: BLE001  9Router mati: UI tetap pakai model cadangan
+            pass
+    return {"settings": st, "keys": keys.status(PROVIDERS), "providers": providers}
 
 
 @app.put("/settings")
@@ -133,6 +157,11 @@ def put_settings(body: SettingsIn):
     data = body.model_dump(exclude_unset=True)
     if "provider" in data and data["provider"] not in PROVIDERS:
         raise HTTPException(400, "provider tidak dikenal")
+    if "router_base" in data:
+        rb = (data["router_base"] or "").strip().rstrip("/")
+        if rb and not rb.startswith(("http://", "https://")):
+            raise HTTPException(400, "Alamat 9Router harus diawali http:// atau https://")
+        data["router_base"] = rb
     if "transcribe_mode" in data and data["transcribe_mode"] not in ("online", "offline"):
         raise HTTPException(400, "mode transkrip tidak dikenal")
     if "whisper_model" in data:
@@ -280,19 +309,35 @@ def test_key(provider: str):
     import httpx
     if provider not in PROVIDERS:
         raise HTTPException(404, "provider tidak dikenal")
+    p = PROVIDERS[provider]
     k = keys.get(provider)
     if not k:
         return {"ok": False, "message": "Key belum diisi"}
+    import detect as _detect
+    base = _detect._base(provider)
     try:
-        if PROVIDERS[provider].get("api") == "anthropic":
-            r = httpx.get(PROVIDERS[provider]["base"] + "/v1/models",
+        if p.get("api") == "anthropic":
+            r = httpx.get(base + "/v1/models",
                           headers={"x-api-key": k, "anthropic-version": "2023-06-01"}, timeout=20)
+        elif p.get("local"):
+            with httpx.Client(trust_env=False, timeout=20) as c:
+                r = c.get(base + "/models", headers={"Authorization": f"Bearer {k}"})
         else:
-            r = httpx.get(PROVIDERS[provider]["base"] + "/models", headers={"Authorization": f"Bearer {k}"}, timeout=20)
+            r = httpx.get(base + "/models", headers={"Authorization": f"Bearer {k}"}, timeout=20)
     except httpx.HTTPError as e:
+        if p.get("local"):
+            return {"ok": False, "message": f"9Router tidak terjangkau di {base} — pastikan 9Router sedang berjalan"}
         return {"ok": False, "message": f"Tidak bisa terhubung: {e}"}
     if r.status_code == 200:
+        if p.get("local"):
+            try:
+                n = len(r.json().get("data", []))
+            except Exception:  # noqa: BLE001
+                n = 0
+            return {"ok": True, "message": f"Terhubung — {n} model tersedia di 9Router" if n else "Key valid"}
         return {"ok": True, "message": "Key valid"}
+    if r.status_code in (401, 403) and p.get("local"):
+        return {"ok": False, "message": "Client key 9Router ditolak — cek key di dashboard 9Router"}
     return {"ok": False, "message": f"Ditolak (HTTP {r.status_code})"}
 
 

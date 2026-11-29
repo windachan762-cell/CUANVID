@@ -162,6 +162,7 @@ DEFAULT_SETTINGS = {
     "resolution": "1080p",
     "caption_style_id": "builtin-tegas-kuning",
     "whisper_model": "small",
+    "router_base": "",  # alamat 9Router kustom; kosong = bawaan 127.0.0.1:20128
     "watermark": {"mode": "off", "text": "", "position": "tr", "opacity": 0.85, "size": 0.18},
     "welcome_seen": False,
 }

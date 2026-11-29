@@ -547,6 +547,18 @@ async function loadSettings() {
       } }, 'Tes'),
       stat));
   }
+
+  // Alamat server 9Router (hanya relevan untuk provider lokal)
+  if (st.providers['9router']) {
+    const rb = el('input', { type: 'text', value: st.settings.router_base || '', placeholder: 'http://127.0.0.1:20128/v1', autocomplete: 'off', spellcheck: 'false' });
+    keys.append(el('div', { class: 'keyrow' },
+      el('span', {}, 'Alamat 9Router', ' ', el('span', { class: 'hint' }, 'kosongkan untuk bawaan')),
+      rb,
+      el('button', { class: 'ghost sm', onclick: async () => {
+        try { await api('/settings', { method: 'PUT', body: { router_base: rb.value.trim() } }); toast('Alamat 9Router disimpan.'); loadSettings(); } catch (e) { toast(e.message, true); }
+      } }, 'Simpan'),
+      el('span', { class: 'st hint' }, st.providers['9router'].base)));
+  }
 }
 
 function fillModels(provider) {

@@ -57,6 +57,13 @@ PROVIDERS = {
         "models": ["muse-spark-1.3", "muse-wonder-1.0", "muse-spark-1.2"],
         "key_url": "https://dev.meta.ai",
     },
+    "9router": {
+        "label": "9Router (Lokal)",
+        "base": "http://127.0.0.1:20128/v1",
+        "models": ["apm/claude-sonnet-4-6-free"],
+        "key_url": "http://localhost:20128",
+        "local": True,
+    },
 }
 GROQ_STT_MODEL = "whisper-large-v3-turbo"
 GITHUB_REPO = "windachan762-cell/CUANVID"

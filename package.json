@@ -1,7 +1,7 @@
 {
   "name": "cuanvid",
   "productName": "CUANVID",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "CUANVID - ubah video panjang jadi klip pendek otomatis dengan AI (Groq, Gemini, OpenRouter, Claude, Muse AI)",
   "main": "electron/main.js",
   "private": true,

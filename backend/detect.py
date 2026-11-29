@@ -113,6 +113,38 @@ class AuthError(RuntimeError):
     """Key ditolak: tidak ada gunanya mencoba bagian transkrip berikutnya."""
 
 
+def _base(provider):
+    """Base URL efektif. Provider lokal (9Router) boleh diganti alamatnya dari
+    Pengaturan (setting router_base) — misalnya port beda atau alamat tunnel."""
+    p = PROVIDERS[provider]
+    if p.get("local"):
+        try:
+            import db
+            b = (db.get_settings().get("router_base") or "").strip().rstrip("/")
+            if b:
+                return b
+        except Exception:  # noqa: BLE001  db belum siap: pakai bawaan
+            pass
+    return p["base"]
+
+
+def _unreachable(p, base):
+    return RuntimeError(
+        f"{p['label']} tidak terjangkau di {base}. Pastikan aplikasi 9Router "
+        "sedang berjalan di PC ini, lalu coba lagi."
+    )
+
+
+def _post(url, p, timeout, **kw):
+    """POST untuk jalur chat. Provider lokal wajib trust_env=False: alamat
+    loopback tidak boleh lewat proxy dari env (bisa gagal total di PC yang
+    memasang proxy), dan 9Router memang di mesin yang sama."""
+    if p.get("local"):
+        with httpx.Client(trust_env=False, timeout=timeout) as c:
+            return c.post(url, **kw)
+    return httpx.post(url, timeout=timeout, **kw)
+
+
 def _err_message(r):
     try:
         return r.json()["error"]["message"]
@@ -182,17 +214,29 @@ def chat(provider, model, key, system, user, job, json_mode=True):
     headers = {"Authorization": f"Bearer {key}"}
     if provider == "openrouter":
         headers["X-Title"] = "CUANVID"
+    base = _base(provider)
+    # Model lokal/gratis bisa lambat menjawab: beri waktu lebih longgar.
+    timeout = httpx.Timeout(300, connect=10) if p.get("local") else httpx.Timeout(180, connect=20)
     empty_retry = True
     for attempt in range(5):
         job.check()
-        r = httpx.post(p["base"] + "/chat/completions", json=body, headers=headers,
-                       timeout=httpx.Timeout(180, connect=20))
+        try:
+            r = _post(base + "/chat/completions", p, timeout, json=body, headers=headers)
+        except (httpx.ConnectError, httpx.TimeoutException) as e:
+            if p.get("local"):
+                raise _unreachable(p, base) from None
+            raise RuntimeError(f"Tidak bisa terhubung ke {p['label']}: {e}") from None
         if r.status_code == 429 and attempt < 4:
             wait = float(r.headers.get("retry-after", "15") or 15)
             time.sleep(min(max(wait, 2), 65))
             continue
         if r.status_code in (401, 403):
             raise AuthError(f"API key {p['label']} ditolak. Cek di Pengaturan.")
+        if r.status_code == 404 and p.get("local"):
+            raise RuntimeError(
+                f"Model '{model}' tidak ditemukan di 9Router. "
+                "Pilih model yang ada dari daftar di Pengaturan."
+            )
         if r.status_code == 400 and json_mode and any(
                 k in r.text for k in ("json_validate_failed", "response_format", "failed_generation")):
             # mode JSON ditolak / jawaban kosong: ulangi tanpa mode JSON, JSON dibaca manual
@@ -208,6 +252,19 @@ def chat(provider, model, key, system, user, job, json_mode=True):
             continue
         return content
     raise RuntimeError(f"{p['label']} kena limit terus (HTTP 429). Coba model lain atau tunggu sebentar.")
+
+
+def _ask_json(provider, model, key, system, user, job):
+    """Chat + parse JSON. Model gratis (terutama lewat 9Router) kadang menjawab
+    dengan teks di luar JSON: ulangi sekali dengan penegasan format sebelum menyerah."""
+    raw = chat(provider, model, key, system, user, job)
+    try:
+        return parse_json(raw)
+    except Exception:  # noqa: BLE001
+        raw = chat(provider, model, key, system,
+                   user + "\n\nPENTING: Balas HANYA JSON valid persis seperti format "
+                          "yang diminta, tanpa teks atau penjelasan apa pun.", job)
+        return parse_json(raw)
 
 
 def fit_duration(units, a, b, lo, hi, total_dur):
@@ -265,8 +322,7 @@ def _detect_compile(units, wins, total_dur, clip_duration, provider, model, key,
              detail=f"AI mencari potongan kompilasi bagian {wi + 1} dari {len(wins)}" if len(wins) > 1
              else "AI mencari potongan kompilasi")
         try:
-            raw = chat(provider, model, key, COMPILE_SYSTEM, user, job)
-            data = parse_json(raw)
+            data = _ask_json(provider, model, key, COMPILE_SYSTEM, user, job)
         except (AuthError, Cancelled):
             raise
         except Exception as e:  # noqa: BLE001
@@ -397,8 +453,7 @@ def detect(transcript, total_dur, clip_count, clip_duration, provider, model, ke
         emit("progress", stage="detect", pct=round(wi * 100 / len(wins), 1),
              detail=f"AI membaca transkrip bagian {wi + 1} dari {len(wins)}" if len(wins) > 1 else None)
         try:
-            raw = chat(provider, model, key, sys_prompt, user, job)
-            data = parse_json(raw)
+            data = _ask_json(provider, model, key, sys_prompt, user, job)
         except (AuthError, Cancelled):
             raise
         except Exception as e:  # noqa: BLE001  satu bagian gagal: lewati, lanjut bagian lain
