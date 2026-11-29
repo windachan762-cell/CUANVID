@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
-contextBridge.exposeInMainWorld('klipku', {
+contextBridge.exposeInMainWorld('cuanvid', {
   backendInfo: () => ipcRenderer.invoke('backend:info'),
   backendLog: () => ipcRenderer.invoke('backend:log'),
   openPath: (p) => ipcRenderer.invoke('shell:openPath', p),

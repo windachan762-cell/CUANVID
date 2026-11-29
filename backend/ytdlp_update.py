@@ -1,7 +1,7 @@
 """Update yt-dlp dari dalam app tanpa pip dan tanpa menulis .exe.
 
 Wheel resmi (py3-none-any) diunduh dari PyPI, dicek SHA256-nya terhadap metadata PyPI,
-lalu diekstrak ke %APPDATA%\\Klipku\\pylib. Saat start, folder itu ditaruh paling depan
+lalu diekstrak ke %APPDATA%\\CUANVID\\pylib. Saat start, folder itu ditaruh paling depan
 di sys.path hanya kalau versinya lebih baru dari yang ikut di installer.
 Perubahan berlaku setelah app dibuka ulang.
 """

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Klipku - siapkan folder engine/ untuk dibundel ke aplikasi macOS.
+# CUANVID - siapkan folder engine/ untuk dibundel ke aplikasi macOS.
 # Dijalankan di mesin build, BUKAN di laptop user.
 # Hasil: engine/python, engine/backend, engine/bin, engine/models, engine/fonts
 set -euo pipefail
@@ -14,8 +14,8 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 engine="$root/engine"
 dl="$root/.download"
 
-# arch: arm64 (Apple Silicon) atau x64 (Intel), bisa dioverride via KLIPKU_ARCH.
-arch="${KLIPKU_ARCH:-$(uname -m)}"
+# arch: arm64 (Apple Silicon) atau x64 (Intel), bisa dioverride via CUANVID_ARCH.
+arch="${CUANVID_ARCH:-$(uname -m)}"
 case "$arch" in
   arm64|aarch64)
     arch='arm64'
@@ -65,7 +65,7 @@ py="$engine/python/bin/python3"
 py_ver_dir="$("$py" -c 'import sys; print(f"python{sys.version_info.major}.{sys.version_info.minor}")')"
 site="$engine/python/lib/$py_ver_dir/site-packages"
 mkdir -p "$site"
-echo '../../../../backend' > "$site/klipku_backend.pth"
+echo '../../../../backend' > "$site/cuanvid_backend.pth"
 
 # 2. pip + paket (wheel resmi PyPI).
 "$py" -m ensurepip --upgrade

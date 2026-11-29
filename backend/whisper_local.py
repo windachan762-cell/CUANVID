@@ -2,7 +2,7 @@
 
 Model tidak ikut di installer (ukurannya ratusan MB sampai 1.6 GB). User mengunduhnya
 sekali dari Pengaturan; file model hanya data (bukan executable), disimpan di
-%APPDATA%\\Klipku\\models\\whisper-<nama>.
+%APPDATA%\\CUANVID\\models\\whisper-<nama>.
 """
 import os
 import shutil

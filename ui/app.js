@@ -1,6 +1,6 @@
-// Klipku UI (tanpa framework).
+// CUANVID UI (tanpa framework).
 const $ = (id) => document.getElementById(id);
-const K = window.klipku;
+const K = window.cuanvid;
 
 // Konfigurasi Kreator untuk layar awal & tombol "Dukung Kreator".
 const CREATOR = {
@@ -29,7 +29,7 @@ const RUNNING = ['queued', 'fetch', 'transcribe', 'detect', 'render'];
 async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch(B.url + path, {
     method,
-    headers: { 'X-Klipku-Token': B.token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { 'X-CUANVID-Token': B.token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
@@ -1562,14 +1562,14 @@ $('yt-update').onclick = async () => {
   try {
     const r = await api('/engine/update-ytdlp', { method: 'POST' });
     if (!r.updated) toast(`yt-dlp sudah versi terbaru (${r.latest}).`);
-    else if (confirm(`yt-dlp ${r.latest} terpasang. Buka ulang Klipku sekarang supaya dipakai?`)) K.relaunch();
-    else toast('Update berlaku setelah Klipku dibuka ulang.');
+    else if (confirm(`yt-dlp ${r.latest} terpasang. Buka ulang CUANVID sekarang supaya dipakai?`)) K.relaunch();
+    else toast('Update berlaku setelah CUANVID dibuka ulang.');
   } catch (e) { toast(e.message, true); }
   b.disabled = false; b.textContent = 'Update yt-dlp';
   loadYtdlp();
 };
 
-// ---------- Pengaturan: auto-update Klipku di dalam aplikasi ----------
+// ---------- Pengaturan: auto-update CUANVID di dalam aplikasi ----------
 
 const APP_UP = { info: null, dl: null, timer: null };
 
@@ -1630,7 +1630,7 @@ function renderAppUpdate() {
   cancelBtn.classList.toggle('hidden', dl.state !== 'downloading');
   if (dl.state === 'downloading') {
     const prog = dl.total ? `${fmtMb(dl.bytes || 0)} / ${fmtMb(dl.total)}` : fmtMb(dl.bytes || 0);
-    txt.textContent = `Mengunduh Klipku v${dl.version} · ${prog}`;
+    txt.textContent = `Mengunduh CUANVID v${dl.version} · ${prog}`;
     txt.className = 'hint';
     pct.textContent = `${Math.floor(dl.pct || 0)}%`;
     bar.style.width = `${dl.pct || 0}%`;
@@ -1640,7 +1640,7 @@ function renderAppUpdate() {
     pct.textContent = '99%';
     bar.style.width = '99%';
   } else if (ready) {
-    txt.textContent = `Klipku v${dl.version} siap dipasang (terverifikasi SHA256).`;
+    txt.textContent = `CUANVID v${dl.version} siap dipasang (terverifikasi SHA256).`;
     txt.className = 'ok hint';
     pct.textContent = '100%';
     bar.style.width = '100%';
@@ -1660,7 +1660,7 @@ async function pollAppUpdate() {
     if (APP_UP.dl.state === 'downloading' || APP_UP.dl.state === 'verifying') {
       APP_UP.timer = setTimeout(pollAppUpdate, 500);
     } else if (APP_UP.dl.state === 'ready') {
-      toast(`Klipku v${APP_UP.dl.version} selesai diunduh! Klik "Pasang & restart" untuk memperbarui.`);
+      toast(`CUANVID v${APP_UP.dl.version} selesai diunduh! Klik "Pasang & restart" untuk memperbarui.`);
     } else if (APP_UP.dl.state === 'error') {
       toast(APP_UP.dl.error || 'Unduh update gagal.', true);
     }
@@ -1683,9 +1683,9 @@ async function checkAppUpdate(silent = false) {
     renderAppUpdate();
     if (APP_UP.dl && (APP_UP.dl.state === 'downloading' || APP_UP.dl.state === 'verifying')) pollAppUpdate();
     if (!silent) {
-      if (r.has_update && r.latest) toast(`Versi baru Klipku v${r.latest} tersedia!`);
-      else if (!r.latest) toast(`Klipku v${r.current}. ${r.message || ''}`);
-      else toast(`Klipku sudah versi terbaru (v${r.current}).`);
+      if (r.has_update && r.latest) toast(`Versi baru CUANVID v${r.latest} tersedia!`);
+      else if (!r.latest) toast(`CUANVID v${r.current}. ${r.message || ''}`);
+      else toast(`CUANVID sudah versi terbaru (v${r.current}).`);
     }
   } catch (e) {
     if (!silent) {
@@ -1724,9 +1724,9 @@ $('app-up-cancel').onclick = async () => {
 $('app-install-update').onclick = async () => {
   const path = APP_UP.dl && APP_UP.dl.installer_path;
   if (!path || !K || !K.installUpdate) return;
-  if (ACTIVE_ID && !confirm('Sedang ada proses video berjalan. Tutup Klipku dan pasang update sekarang?')) return;
+  if (ACTIVE_ID && !confirm('Sedang ada proses video berjalan. Tutup CUANVID dan pasang update sekarang?')) return;
   try {
-    toast('Menutup Klipku dan menjalankan installer pembaruan…');
+    toast('Menutup CUANVID dan menjalankan installer pembaruan…');
     await K.installUpdate(path);
   } catch (e) { toast(e.message, true); }
 };
@@ -1747,10 +1747,10 @@ function openSupportModal(gateMode = false) {
   WL.unlocked = !gateMode;
   clearInterval(WL.timer);
   $('wl-yt-handle').textContent = CREATOR.youtubeHandle;
-  $('wl-title').textContent = gateMode ? 'Selamat datang di Klipku' : 'Dukung Kreator Klipku';
+  $('wl-title').textContent = gateMode ? 'Selamat datang di CUANVID' : 'Dukung Kreator CUANVID';
   $('wl-desc').innerHTML = gateMode
     ? 'Aplikasi ini <b>100% gratis</b> untuk publik. Sebelum mulai bikin klip, yuk dukung pengembangannya dengan subscribe YouTube atau traktir seikhlasnya lewat Saweria.'
-    : 'Terima kasih sudah memakai <b>Klipku</b>! Dukunganmu lewat subscribe YouTube atau gift Saweria seikhlasnya bikin app ini terus mendapat update fitur baru.';
+    : 'Terima kasih sudah memakai <b>CUANVID</b>! Dukunganmu lewat subscribe YouTube atau gift Saweria seikhlasnya bikin app ini terus mendapat update fitur baru.';
 
   const enter = $('wl-enter');
   const skip = $('wl-skip');
@@ -1787,7 +1787,7 @@ function markSupported(cardId, pillId) {
     clearInterval(WL.timer);
     const enter = $('wl-enter');
     enter.disabled = false;
-    enter.textContent = 'Terima kasih! Mulai Pakai Klipku →';
+    enter.textContent = 'Terima kasih! Mulai Pakai CUANVID →';
     $('wl-skip').classList.add('hidden');
   }
 }
@@ -1796,7 +1796,7 @@ async function finishWelcome() {
   clearInterval(WL.timer);
   $('welcome-modal').classList.add('hidden');
   if (WL.gate) {
-    try { localStorage.setItem('klipku_welcome_seen', '1'); } catch { /* abaikan */ }
+    try { localStorage.setItem('cuanvid_welcome_seen', '1'); } catch { /* abaikan */ }
     try { await api('/settings', { method: 'PUT', body: { welcome_seen: true } }); } catch { /* abaikan */ }
   }
 }
@@ -1821,7 +1821,7 @@ window.addEventListener('keydown', (ev) => {
 
 async function checkWelcome() {
   let seen = false;
-  try { seen = localStorage.getItem('klipku_welcome_seen') === '1'; } catch { /* abaikan */ }
+  try { seen = localStorage.getItem('cuanvid_welcome_seen') === '1'; } catch { /* abaikan */ }
   try {
     const st = settingsCache || await api('/settings');
     settingsCache = st;
@@ -1835,7 +1835,7 @@ async function checkWelcome() {
 async function init() {
   if (!K) return;
   B = await K.backendInfo();
-  if (!B) { toast('Mesin app gagal start. Tutup lalu buka lagi Klipku.', true); return; }
+  if (!B) { toast('Mesin app gagal start. Tutup lalu buka lagi CUANVID.', true); return; }
   for (let i = 0; i < 60; i++) {
     try {
       const h = await api('/health');

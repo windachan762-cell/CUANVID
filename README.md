@@ -1,23 +1,18 @@
 <div align="center">
-  <img src="build/icon.png" alt="Klipku Logo" width="110" height="110" />
-  <h1>Klipku</h1>
+  <img src="build/icon.png" alt="CUANVID Logo" width="110" height="110" />
+  <h1>CUANVID</h1>
   <p>
     <strong>Ubah video panjang jadi klip pendek siap upload (TikTok, Reels, YouTube Shorts) otomatis dengan AI.</strong><br/>
-    100% gratis, tanpa langganan, tanpa watermark paksa, jalan lokal di Windows atau macOS-mu.
+    100% gratis, tanpa langganan, tanpa watermark paksa, jalan lokal di Windows atau macOS-mu.<br/>
+    <em>CUANVID adalah pengembangan mandiri dari Klipku (creative273/klipku), ditambah provider Claude &amp; Muse AI.</em>
   </p>
 
   <p>
-    <a href="https://github.com/creative273/klipku/releases/latest">
-      <img src="https://img.shields.io/badge/Download-Windows%20x64%20(v1.4.3)-F5B301?style=for-the-badge&logo=windows&logoColor=140E00" alt="Download Windows x64" />
+    <a href="https://github.com/windachan762-cell/CUANVID/releases/latest">
+      <img src="https://img.shields.io/badge/Download-Windows%20x64%20(v1.5.0)-F5B301?style=for-the-badge&logo=windows&logoColor=140E00" alt="Download Windows x64" />
     </a>
-    <a href="https://github.com/creative273/klipku/releases/latest">
-      <img src="https://img.shields.io/badge/Download-macOS%20arm64%20%2F%20x64%20(v1.4.3)-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS" />
-    </a>
-    <a href="https://www.youtube.com/@misterisia?sub_confirmation=1">
-      <img src="https://img.shields.io/badge/YouTube-@misterisia-EF4444?style=for-the-badge&logo=youtube&logoColor=white" alt="Subscribe YouTube @misterisia" />
-    </a>
-    <a href="https://saweria.co/rayacill">
-      <img src="https://img.shields.io/badge/Dukung-Saweria-14B8A6?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Dukung via Saweria" />
+    <a href="https://github.com/windachan762-cell/CUANVID/releases/latest">
+      <img src="https://img.shields.io/badge/Download-macOS%20arm64%20%2F%20x64%20(v1.5.0)-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS" />
     </a>
   </p>
 
@@ -78,7 +73,7 @@ Resolusi output tersedia mulai dari **720p**, **1080p**, **2K**, hingga **4K**.
 ## Cara Mulai dalam 3 Menit
 
 ### 1. Download & Install
-Buka halaman **[Releases](https://github.com/creative273/klipku/releases/latest)** (atau tab **[Actions](https://github.com/creative273/klipku/actions)** untuk build terbaru). Semua mesin Python, FFmpeg, Deno, dan model deteksi wajah sudah ikut di dalam paket — tidak perlu install apa pun lagi.
+Buka halaman **[Releases](https://github.com/windachan762-cell/CUANVID/releases/latest)** (atau tab **[Actions](https://github.com/creative273/klipku/actions)** untuk build terbaru). Semua mesin Python, FFmpeg, Deno, dan model deteksi wajah sudah ikut di dalam paket — tidak perlu install apa pun lagi.
 
 **Windows**
 1. Unduh **`Klipku-Setup-1.4.3-win-x64.exe`** lalu jalankan installer seperti biasa.

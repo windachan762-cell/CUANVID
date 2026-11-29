@@ -181,7 +181,7 @@ def chat(provider, model, key, system, user, job, json_mode=True):
         body["reasoning_effort"] = "low"
     headers = {"Authorization": f"Bearer {key}"}
     if provider == "openrouter":
-        headers["X-Title"] = "Klipku"
+        headers["X-Title"] = "CUANVID"
     empty_retry = True
     for attempt in range(5):
         job.check()

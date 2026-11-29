@@ -156,7 +156,7 @@ DEFAULT_SETTINGS = {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "transcribe_mode": "online",
-    "output_dir": None,  # None = Videos\Klipku
+    "output_dir": None,  # None = Videos\CUANVID
     "clip_count": 5,
     "clip_duration": "30-60",
     "resolution": "1080p",

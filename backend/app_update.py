@@ -1,4 +1,4 @@
-"""Cek & unduh pembaruan aplikasi Klipku langsung dari GitHub Releases.
+"""Cek & unduh pembaruan aplikasi CUANVID langsung dari GitHub Releases.
 
 Installer diunduh ke folder updates di dalam DATA aplikasi, diverifikasi terhadap
 SHA256SUMS.txt dari rilis GitHub yang sama, lalu dibuka oleh proses utama Electron.
@@ -59,7 +59,7 @@ def _arch_markers() -> tuple[str, ...]:
 def check(current_version: str) -> dict:
     """Cek versi terbaru & aset installer + SHA256SUMS dari GitHub Releases."""
     releases_url = f"https://github.com/{GITHUB_REPO}/releases"
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": f"Klipku/{current_version}"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": f"CUANVID/{current_version}"}
     r = httpx.get(
         f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest",
         headers=headers, timeout=15, follow_redirects=True,
@@ -149,7 +149,7 @@ def cancel():
 def start_download(current_version: str) -> dict:
     info = check(current_version)
     if not info.get("has_update"):
-        raise RuntimeError(f"Klipku sudah versi terbaru (v{current_version}).")
+        raise RuntimeError(f"CUANVID sudah versi terbaru (v{current_version}).")
     if not info.get("asset_url") or not info.get("asset_name"):
         raise RuntimeError("Installer belum tersedia di rilis ini. Coba beberapa menit lagi.")
 
@@ -189,7 +189,7 @@ def _download_worker(info: dict, current_version: str):
         safe_file += exts[0]
     dest = UPDATES_DIR / safe_file
     tmp = dest.with_name(dest.name + ".part")
-    headers = {"User-Agent": f"Klipku/{current_version}"}
+    headers = {"User-Agent": f"CUANVID/{current_version}"}
     try:
         # Bersihkan file installer lama supaya tidak menumpuk
         for old in UPDATES_DIR.iterdir():

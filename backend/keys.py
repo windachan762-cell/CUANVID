@@ -2,7 +2,7 @@
 tidak pernah di DB atau file teks."""
 import keyring
 
-SERVICE = "Klipku"
+SERVICE = "CUANVID"
 
 
 def get(provider: str):

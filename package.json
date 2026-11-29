@@ -1,8 +1,8 @@
 {
-  "name": "klipku",
-  "productName": "Klipku",
-  "version": "1.4.3",
-  "description": "Klipku - ubah video panjang jadi klip pendek otomatis dengan AI (gratis)",
+  "name": "cuanvid",
+  "productName": "CUANVID",
+  "version": "1.5.0",
+  "description": "CUANVID - ubah video panjang jadi klip pendek otomatis dengan AI (Groq, Gemini, OpenRouter, Claude, Muse AI)",
   "main": "electron/main.js",
   "private": true,
   "scripts": {
@@ -18,8 +18,8 @@
     "electron-builder": "25.1.8"
   },
   "build": {
-    "appId": "id.klipku.app",
-    "productName": "Klipku",
+    "appId": "id.cuanvid.app",
+    "productName": "CUANVID",
     "directories": {
       "output": "dist"
     },
@@ -48,7 +48,7 @@
           ]
         }
       ],
-      "artifactName": "Klipku-Setup-${version}-win-x64.${ext}",
+      "artifactName": "CUANVID-Setup-${version}-win-x64.${ext}",
       "icon": "build/icon.png"
     },
     "mac": {
@@ -56,13 +56,13 @@
         "dmg",
         "zip"
       ],
-      "artifactName": "Klipku-${version}-mac-${arch}.${ext}",
+      "artifactName": "CUANVID-${version}-mac-${arch}.${ext}",
       "icon": "build/icon.icns",
       "category": "public.app-category.video",
       "identity": null
     },
     "dmg": {
-      "title": "Klipku ${version}"
+      "title": "CUANVID ${version}"
     },
     "nsis": {
       "oneClick": false,

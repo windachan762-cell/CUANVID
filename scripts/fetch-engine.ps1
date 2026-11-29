@@ -1,4 +1,4 @@
-# Klipku - siapkan folder engine\ untuk dibundel ke installer.
+# CUANVID - siapkan folder engine\ untuk dibundel ke installer.
 # Dijalankan di mesin build (GitHub Actions windows-latest), BUKAN di laptop user.
 # Hasil: engine\python (embeddable + paket), engine\backend, engine\bin, engine\models
 $ErrorActionPreference = 'Stop'

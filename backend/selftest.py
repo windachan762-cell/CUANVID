@@ -19,7 +19,7 @@ Style: Cap,Arial,90,&H00FFFFFF,&H0000FFFF,&H00000000,&H00000000,1,0,0,0,100,100,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.00,Cap,,0,0,0,,{\\pos(540,768)}KLIPKU {\\c&H0000FF00&}OK
+Dialogue: 0,0:00:00.00,0:00:03.00,Cap,,0,0,0,,{\\pos(540,768)}CUANVID {\\c&H0000FF00&}OK
 """
 
 
@@ -45,8 +45,8 @@ def selftest():
     # 2. render 3 detik 1080x1920: atas 40% + bawah 60% (simulasi format Gaming) + caption ASS
     ass = work / "selftest.ass"
     ass.write_text(ASS_TEMPLATE, encoding="utf-8")
-    out_mp4 = OUTPUT / "klipku-selftest.mp4"
-    tmp_mp4 = work / "klipku-selftest.part.mp4"
+    out_mp4 = OUTPUT / "cuanvid-selftest.mp4"
+    tmp_mp4 = work / "cuanvid-selftest.part.mp4"
     t0 = time.time()
     graph = (
         "[0:v]split=2[a][b];"
@@ -98,9 +98,9 @@ def selftest():
     try:
         import keyring
 
-        keyring.set_password("Klipku-selftest", "probe", "ok")
-        val = keyring.get_password("Klipku-selftest", "probe")
-        keyring.delete_password("Klipku-selftest", "probe")
+        keyring.set_password("CUANVID-selftest", "probe", "ok")
+        val = keyring.get_password("CUANVID-selftest", "probe")
+        keyring.delete_password("CUANVID-selftest", "probe")
         results.append({"test": "keyring (Keychain / Credential Manager)", "ok": val == "ok",
                         "detail": type(keyring.get_keyring()).__name__})
     except Exception as e:  # noqa: BLE001

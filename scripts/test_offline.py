@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-os.environ.setdefault("KLIPKU_DATA", str(Path(os.environ.get("RUNNER_TEMP", ".")) / "klipku-offline"))
+os.environ.setdefault("CUANVID_DATA", str(Path(os.environ.get("RUNNER_TEMP", ".")) / "cuanvid-offline"))
 import whisper_local as W  # noqa: E402
 from proc import Job  # noqa: E402
 

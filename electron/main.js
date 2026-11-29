@@ -1,4 +1,4 @@
-// Klipku - proses utama Electron.
+// CUANVID - proses utama Electron.
 // Menjalankan backend Python (embeddable) di 127.0.0.1 dengan port acak + token acak,
 // lalu membuka jendela UI. Tidak ada download executable saat runtime.
 const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
@@ -55,8 +55,8 @@ async function startBackend() {
 
   const port = await freePort();
   const token = crypto.randomBytes(24).toString('hex');
-  const dataDir = path.join(app.getPath('appData'), 'Klipku');
-  const outDir = path.join(app.getPath('videos'), 'Klipku');
+  const dataDir = path.join(app.getPath('appData'), 'CUANVID');
+  const outDir = path.join(app.getPath('videos'), 'CUANVID');
   fs.mkdirSync(dataDir, { recursive: true });
 
   backend = spawn(py, [server, '--port', String(port)], {
@@ -64,10 +64,10 @@ async function startBackend() {
     windowsHide: true,
     env: {
       ...process.env,
-      KLIPKU_TOKEN: token,
-      KLIPKU_ENGINE: eng,
-      KLIPKU_DATA: dataDir,
-      KLIPKU_OUTPUT: outDir,
+      CUANVID_TOKEN: token,
+      CUANVID_ENGINE: eng,
+      CUANVID_DATA: dataDir,
+      CUANVID_OUTPUT: outDir,
       PYTHONUTF8: '1',
       PYTHONDONTWRITEBYTECODE: '1',
     },
@@ -91,7 +91,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1100,
     height: 760,
-    title: 'Klipku',
+    title: 'CUANVID',
     backgroundColor: '#070b12',
     icon: path.join(__dirname, '..', 'ui', 'assets', 'icon-64.png'),
     webPreferences: {
@@ -127,7 +127,7 @@ ipcMain.handle('dialog:pickImage', async () => {
 });
 ipcMain.handle('app:relaunch', () => { stopBackend(); app.relaunch(); app.exit(0); });
 ipcMain.handle('app:installUpdate', (_e, installerPath) => {
-  const updatesDir = path.resolve(path.join(app.getPath('appData'), 'Klipku', 'updates'));
+  const updatesDir = path.resolve(path.join(app.getPath('appData'), 'CUANVID', 'updates'));
   const target = path.resolve(String(installerPath || ''));
   const rel = path.relative(updatesDir, target);
   const isWin = process.platform === 'win32';

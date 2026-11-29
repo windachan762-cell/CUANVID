@@ -13,9 +13,9 @@ from pathlib import Path
 
 base = Path(sys.argv[1]).resolve() / "Tés O'Neil folder"
 base.mkdir(parents=True, exist_ok=True)
-os.environ["KLIPKU_DATA"] = str(base / "data")
-os.environ["KLIPKU_OUTPUT"] = str(base / "out")
-os.environ["KLIPKU_TOKEN"] = "smoke"
+os.environ["CUANVID_DATA"] = str(base / "data")
+os.environ["CUANVID_OUTPUT"] = str(base / "out")
+os.environ["CUANVID_TOKEN"] = "smoke"
 
 import config  # noqa: E402
 import detect  # noqa: E402
@@ -41,7 +41,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 import server  # noqa: E402
 
-H = {"X-Klipku-Token": "smoke"}
+H = {"X-CUANVID-Token": "smoke"}
 fail = 0
 
 

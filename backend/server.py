@@ -1,6 +1,6 @@
-"""Klipku backend - API lokal untuk UI Electron.
+"""CUANVID backend - API lokal untuk UI Electron.
 
-Hanya listen di 127.0.0.1. Setiap request wajib bawa token (header X-Klipku-Token,
+Hanya listen di 127.0.0.1. Setiap request wajib bawa token (header X-CUANVID-Token,
 atau query ?t= untuk <video>/<img> yang tidak bisa kirim header).
 """
 import argparse
@@ -28,19 +28,19 @@ from config import DENO, FFMPEG, GITHUB_REPO, PROVIDERS, TOKEN, YUNET  # noqa: E
 from server_util import first_line, run  # noqa: E402
 
 VERSION = "1.4.3"
-app = FastAPI(title="Klipku backend", version=VERSION)
+app = FastAPI(title="CUANVID backend", version=VERSION)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["null", "file://"],
     allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
-    allow_headers=["X-Klipku-Token", "Content-Type"],
+    allow_headers=["X-CUANVID-Token", "Content-Type"],
 )
 
 
 @app.middleware("http")
 async def check_token(request: Request, call_next):
     if request.method != "OPTIONS" and TOKEN:
-        got = request.headers.get("X-Klipku-Token") or request.query_params.get("t")
+        got = request.headers.get("X-CUANVID-Token") or request.query_params.get("t")
         if got != TOKEN:
             return JSONResponse({"detail": "token salah"}, status_code=401)
     try:
@@ -150,8 +150,8 @@ def put_settings(body: SettingsIn):
         p = Path(data["output_dir"])
         try:
             p.mkdir(parents=True, exist_ok=True)
-            (p / ".klipku-write-test").write_text("ok")
-            (p / ".klipku-write-test").unlink()
+            (p / ".cuanvid-write-test").write_text("ok")
+            (p / ".cuanvid-write-test").unlink()
         except OSError as e:
             raise HTTPException(400, f"Folder output tidak bisa ditulis: {e}") from None
     for k, v in data.items():
@@ -237,7 +237,7 @@ def ytdlp_do_update():
 
 @app.get("/engine/app-update")
 def check_app_update():
-    """Cek versi terbaru Klipku & aset installer dari GitHub Releases."""
+    """Cek versi terbaru CUANVID & aset installer dari GitHub Releases."""
     import app_update
     import httpx
     try:

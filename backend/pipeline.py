@@ -102,7 +102,7 @@ def _ensure_output_dir(requested: str | None, st: dict) -> Path:
 
     def _try_dir(p: Path):
         p.mkdir(parents=True, exist_ok=True)
-        probe_f = p / ".klipku-write-test"
+        probe_f = p / ".cuanvid-write-test"
         probe_f.write_text("ok", encoding="utf-8")
         probe_f.unlink(missing_ok=True)
 
@@ -193,7 +193,7 @@ def cancel(session_id):
 
 
 def start_worker():
-    threading.Thread(target=_worker, name="klipku-worker", daemon=True).start()
+    threading.Thread(target=_worker, name="cuanvid-worker", daemon=True).start()
 
 
 # ---------- worker ----------

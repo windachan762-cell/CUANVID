@@ -1,5 +1,5 @@
--- Klipku (nama kerja) - schema SQLite lokal, satu user, satu laptop.
--- File DB: %APPDATA%\Klipku\klipku.db
+-- CUANVID (nama kerja) - schema SQLite lokal, satu user, satu laptop.
+-- File DB: %APPDATA%\CUANVID\cuanvid.db
 -- Konvensi: id = TEXT uuid v4 dibuat di Python; waktu = TEXT ISO-8601 UTC ('2026-11-21T12:00:00Z');
 -- durasi/posisi video = REAL detik. Tidak ada auth/RLS: app lokal satu user,
 -- server Python hanya listen di 127.0.0.1 dengan token acak per sesi app.
